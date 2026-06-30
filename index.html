@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Zynova — Web Design & AI Automation | Ranchi India</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zynova by Thakur Aryan Vibhuti. Professional websites and AI automation for businesses in India starting at ₹999.">
+  <meta name="keywords" content="Zynova, web design India, website developer Ranchi, affordable websites, AI chatbot India">
+  <meta name="author" content="Thakur Aryan Vibhuti">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cyan: #00d4ff;
+      --dark: #0a0a0f;
+      --card: #111118;
+      --card2: #16161f;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: white;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 5px; }
+
+    #particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity: 0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-100px); opacity: 0; }
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid #00d4ff15;
+      z-index: 1000;
+      transition: all 0.3s;
+    }
+
+    nav.scrolled {
+      padding: 14px 6%;
+      background: rgba(10,10,15,0.98);
+      box-shadow: 0 5px 30px #00000080;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--cyan);
+      letter-spacing: 3px;
+      text-shadow: 0 0 20px var(--cyan), 0 0 40px var(--cyan);
+    }
+
+    .nav-links a {
+      color: #aaa;
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .nav-links .hire-btn {
+      background: var(--cyan);
+      color: #000 !important;
+      padding: 8px 22px;
+      border-radius: 30px;
+      font-weight: 700;
+      margin-left: 20px;
+    }
+
+    .nav-links .hire-btn:hover {
+      box-shadow: 0 0 25px var(--cyan);
+      transform: scale(1.05);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      width: 25px; height: 2px;
+      background: var(--cyan);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 20px var(--cyan), 0 0 40px var(--cyan); }
+      50% { text-shadow: 0 0 40px var(--cyan), 0 0 80px var(--cyan), 0 0 120px var(--cyan); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 25px #00d4ff55; }
+      50% { transform: scale(1.03); box-shadow: 0 0 50px #00d4ff88; }
+    }
+
+    @keyframes rotate { 100% { transform: rotate(360deg); } }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; box-shadow: 0 0 6px #00ff88; }
+      50% { opacity: 0.3; box-shadow: none; }
+    }
+
+    @keyframes marqueeAnim {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes floatTag {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes borderGlow {
+      0%, 100% { border-color: #00d4ff33; }
+      50% { border-color: #00d4ff88; box-shadow: 0 0 20px #00d4ff22; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.85);
+      transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+    .stagger-1 { transition-delay: 0.1s !important; }
+    .stagger-2 { transition-delay: 0.2s !important; }
+    .stagger-3 { transition-delay: 0.3s !important; }
+    .stagger-4 { transition-delay: 0.4s !important; }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content { max-width: 800px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #00d4ff10;
+      border: 1px solid #00d4ff33;
+      color: var(--cyan);
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .badge-dot {
+      width: 7px; height: 7px;
+      background: #00ff88;
+      border-radius: 50%;
+      animation: blink 1.5s infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 78px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 25px;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+
+    .hero h1 .white { color: white; display: block; }
+
+    .hero h1 .glowing {
+      color: var(--cyan);
+      display: block;
+      animation: glow 3s infinite;
+    }
+
+    .typing-wrap {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: #888;
+      margin-bottom: 15px;
+      animation: fadeUp 1s ease 0.4s both;
+      min-height: 28px;
+    }
+
+    .typing-wrap span { color: var(--cyan); font-weight: 700; }
+
+    .hero-sub {
+      font-size: 12px;
+      color: #444;
+      letter-spacing: 4px;
+      margin-bottom: 45px;
+      animation: fadeUp 1s ease 0.6s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.8s both;
+    }
+
+    .btn {
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+      font-family: Arial, sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: #000;
+      animation: pulse 2.5s infinite;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) !important;
+      box-shadow: 0 10px 40px #00d4ff66;
+      animation: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 1px solid #ffffff25;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    .marquee {
+      background: var(--card);
+      padding: 18px 0;
+      overflow: hidden;
+      border-top: 1px solid #ffffff08;
+      border-bottom: 1px solid #ffffff08;
+      position: relative;
+      z-index: 1;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 50px;
+      animation: marqueeAnim 25s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      font-size: 12px;
+      color: #333;
+      letter-spacing: 3px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .marquee-item b { color: var(--cyan); }
+
+    section { position: relative; z-index: 1; }
+
+    .section-label {
+      text-align: center;
+      color: var(--cyan);
+      font-size: 11px;
+      letter-spacing: 4px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 900;
+      margin-bottom: 15px;
+      line-height: 1.1;
+    }
+
+    .section-title .glow {
+      color: var(--cyan);
+      animation: glow 3s infinite;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 60px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    .about { padding: 110px 5%; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .about-visual { display: flex; justify-content: center; position: relative; }
+
+    .avatar-wrap { width: 280px; height: 280px; position: relative; }
+
+    .avatar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 35px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--cyan), #0066ff, transparent, var(--cyan));
+      animation: rotate 5s linear infinite;
+    }
+
+    .avatar-inner { width: 100%; height: 100%; background: var(--dark); border-radius: 33px; }
+
+    .avatar-emoji {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 90px;
+      z-index: 1;
+    }
+
+    .float-tag {
+      position: absolute;
+      background: var(--card2);
+      border: 1px solid #00d4ff25;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      animation: borderGlow 3s infinite;
+    }
+
+    .float-tag.t1 { top: -15px; right: -20px; animation: floatTag 3s ease-in-out infinite; }
+    .float-tag.t2 { bottom: 10px; left: -20px; animation: floatTag 3s ease-in-out infinite 1.5s; }
+
+    .about-text h3 {
+      font-size: 30px;
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: var(--cyan);
+      text-shadow: 0 0 20px var(--cyan);
+    }
+
+    .about-role {
+      font-size: 12px;
+      color: #555;
+      letter-spacing: 3px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .about-text p {
+      color: #888;
+      line-height: 1.9;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+    .tag {
+      background: #00d4ff0a;
+      border: 1px solid #00d4ff22;
+      color: #777;
+      padding: 7px 16px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+
+    .tag:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .stats {
+      padding: 70px 5%;
+      background: var(--card);
+      border-top: 1px solid #ffffff06;
+      border-bottom: 1px solid #ffffff06;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      max-width: 850px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: clamp(36px, 5vw, 54px);
+      font-weight: 900;
+      color: var(--cyan);
+      text-shadow: 0 0 20px var(--cyan);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label { color: #444; font-size: 11px; letter-spacing: 3px; font-weight: 700; }
+
+    .services { padding: 110px 5%; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid #ffffff08;
+      border-radius: 22px;
+      padding: 38px 28px;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-card:hover {
+      border-color: #00d4ff22;
+      transform: translateY(-10px);
+      box-shadow: 0 25px 60px #00000060, 0 0 0 1px #00d4ff10;
+    }
+
+    .service-icon {
+      font-size: 42px;
+      margin-bottom: 20px;
+      display: block;
+      filter: drop-shadow(0 0 10px #00d4ff55);
+    }
+
+    .service-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 12px; }
+    .service-card p { color: #555; font-size: 14px; line-height: 1.8; }
+
+    .pricing { padding: 110px 5%; background: var(--card); position: relative; z-index: 1; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: var(--card2);
+      border: 1px solid #ffffff08;
+      border-radius: 24px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: all 0.4s;
+      position: relative;
+    }
+
+    .pricing-card.popular {
+      border-color: var(--cyan);
+      box-shadow: 0 0 40px #00d4ff15;
+    }
+
+    .pricing-card.popular::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), #0066ff);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -13px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--cyan);
+      color: #000;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 5px 18px;
+      border-radius: 20px;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    .pricing-card:hover { transform: translateY(-8px); box-shadow: 0 25px 60px #00000060; }
+
+    .pricing-name { font-size: 11px; letter-spacing: 4px; color: #444; font-weight: 700; margin-bottom: 20px; }
+
+    .pricing-price {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--cyan);
+      text-shadow: 0 0 20px var(--cyan);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .pricing-period { font-size: 12px; color: #333; margin-bottom: 25px; }
+    .pricing-divider { height: 1px; background: #ffffff08; margin: 20px 0; }
+
+    .pricing-features { list-style: none; text-align: left; margin-bottom: 25px; }
+
+    .pricing-features li {
+      padding: 9px 0;
+      color: #666;
+      font-size: 14px;
+      border-bottom: 1px solid #ffffff05;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pricing-features li::before { content: '✓'; color: var(--cyan); font-weight: 900; font-size: 13px; flex-shrink: 0; }
+
+    .reviews { padding: 110px 5%; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      max-width: 1100px;
+      margin: 0 auto 25px;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1px solid #ffffff08;
+      border-radius: 22px;
+      padding: 32px;
+      transition: all 0.4s;
+    }
+
+    .review-card:hover {
+      border-color: #00d4ff20;
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px #00000050;
+    }
+
+    .review-stars { color: #ffd700; font-size: 18px; margin-bottom: 15px; text-shadow: 0 0 10px #ffd70066; }
+    .review-text { color: #777; font-size: 14px; line-height: 1.9; margin-bottom: 22px; font-style: italic; }
+
+    .reviewer { display: flex; align-items: center; gap: 13px; }
+
+    .reviewer-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), #0066ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .reviewer-name { font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+    .reviewer-location { font-size: 12px; color: #444; }
+
+    .see-more-wrap { text-align: center; margin: 25px 0 55px; }
+
+    .leave-review {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid #00d4ff18;
+      border-radius: 28px;
+      padding: 45px 40px;
+      position: relative;
+    }
+
+    .leave-review::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    }
+
+    .leave-review h3 {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      text-align: center;
+      color: var(--cyan);
+      text-shadow: 0 0 20px var(--cyan);
+    }
+
+    .form-sub { text-align: center; color: #444; font-size: 13px; margin-bottom: 28px; }
+
+    .star-selector { display: flex; gap: 10px; justify-content: center; margin-bottom: 22px; }
+
+    .star-selector span {
+      font-size: 30px;
+      cursor: pointer;
+      transition: all 0.2s;
+      filter: grayscale(1) brightness(0.4);
+    }
+
+    .star-selector span.active,
+    .star-selector span:hover { filter: grayscale(0); transform: scale(1.2); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .form-group { margin-bottom: 14px; }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--card2);
+      border: 1px solid #ffffff08;
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: white;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      transition: all 0.3s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px #00d4ff10; }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #333; }
+
+    .form-group textarea { height: 105px; resize: none; }
+
+    .contact { padding: 110px 5%; background: var(--card); text-align: center; position: relative; z-index: 1; }
+
+    .contact-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #00d4ff08, #0066ff05);
+      border: 1px solid #00d4ff18;
+      border-radius: 30px;
+      padding: 65px 45px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    }
+
+    .contact-card p { color: #555; font-size: 16px; margin: 20px auto 35px; line-height: 1.8; max-width: 430px; }
+
+    .contact-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+
+    .contact-info { display: flex; gap: 25px; justify-content: center; flex-wrap: wrap; margin-top: 25px; }
+
+    .contact-info-item { color: #444; font-size: 13px; display: flex; align-items: center; gap: 7px; }
+    .contact-info-item span { color: var(--cyan); }
+
+    footer {
+      background: #05050a;
+      text-align: center;
+      padding: 35px 5%;
+      border-top: 1px solid #ffffff06;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-logo { font-size: 18px; font-weight: 900; color: var(--cyan); letter-spacing: 3px; text-shadow: 0 0 15px var(--cyan); }
+    .footer-copy { color: #333; font-size: 13px; }
+    .footer-copy span { color: var(--cyan); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 65px; left: 0; right: 0;
+        background: rgba(10,10,15,0.98);
+        backdrop-filter: blur(20px);
+        padding: 25px 30px;
+        gap: 5px;
+        border-bottom: 1px solid #00d4ff15;
+      }
+
+      .nav-links.open a { margin: 0; font-size: 17px; padding: 12px 0; border-bottom: 1px solid #ffffff05; }
+      .nav-links.open .hire-btn { text-align: center; margin-top: 10px; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .avatar-wrap { width: 220px; height: 220px; }
+      .avatar-emoji { font-size: 70px; }
+      .float-tag { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+      .leave-review { padding: 35px 22px; }
+      .contact-card { padding: 45px 22px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<nav id="navbar">
+  <div class="logo">ZYNOVA.</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact" class="hire-btn">Hire Me</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      AVAILABLE FOR WORK
+    </div>
+    <h1>
+      <span class="white">Hi, I'm Aryan 👋</span>
+      <span class="glowing">I Build Websites</span>
+    </h1>
+    <div class="typing-wrap">I <span id="typingText"></span></div>
+    <p class="hero-sub">15 YEARS OLD • RANCHI, INDIA • ZYNOVA FOUNDER</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn btn-primary">🚀 Hire Me Now</a>
+      <a href="#services" class="btn btn-outline">See My Work →</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">WEB DESIGN <b>✦</b></span>
+    <span class="marquee-item">AI CHATBOTS <b>✦</b></span>
+    <span class="marquee-item">AUTOMATION <b>✦</b></span>
+    <span class="marquee-item">LANDING PAGES <b>✦</b></span>
+    <span class="marquee-item">SEO SETUP <b>✦</b></span>
+    <span class="marquee-item">MOBILE FRIENDLY <b>✦</b></span>
+    <span class="marquee-item">FAST DELIVERY <b>✦</b></span>
+    <span class="marquee-item">WEB DESIGN <b>✦</b></span>
+    <span class="marquee-item">AI CHATBOTS <b>✦</b></span>
+    <span class="marquee-item">AUTOMATION <b>✦</b></span>
+    <span class="marquee-item">LANDING PAGES <b>✦</b></span>
+    <span class="marquee-item">SEO SETUP <b>✦</b></span>
+    <span class="marquee-item">MOBILE FRIENDLY <b>✦</b></span>
+    <span class="marquee-item">FAST DELIVERY <b>✦</b></span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <span class="section-label">WHO I AM</span>
+  <h2 class="section-title reveal">About <span class="glow">Me</span></h2>
+  <p class="section-sub reveal">The person behind Zynova</p>
+  <div class="about-grid">
+    <div class="about-visual reveal-left">
+      <div class="avatar-wrap">
+        <div class="avatar-ring"><div class="avatar-inner"></div></div>
+        <div class="avatar-emoji">👨‍💻</div>
+      </div>
+      <div class="float-tag t1">⚡ 15 Year Old </div>
+      <div class="float-tag t2">🚀 Zynova Founder</div>
+    </div>
+    <div class="about-text reveal-right">
+      <h3>Thakur Aryan Vibhuti</h3>
+      <div class="about-role">WEB DEVELOPER & AI SPECIALIST • RANCHI, INDIA</div>
+      <p>I'm a 15-year-old web developer and AI automation specialist from Ranchi, Jharkhand. I founded Zynova with one mission — helping small businesses grow online with professional websites at prices that actually make sense.</p>
+      <p>I taught myself coding and built my first professional website in just one day. I'm passionate about clean design, fast performance, and delivering real results for my clients.</p>
+      <div class="about-tags">
+        <span class="tag">HTML & CSS</span>
+        <span class="tag">Web Design</span>
+        <span class="tag">AI Automation</span>
+        <span class="tag">Fast Learner</span>
+        <span class="tag">Self Taught</span>
+        <span class="tag">Ranchi, India</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-grid">
+    <div class="reveal stagger-1">
+      <div class="stat-number" data-target="10">0</div>
+      <div class="stat-label">PROJECTS</div>
+    </div>
+    <div class="reveal stagger-2">
+      <div class="stat-number" data-target="5">0</div>
+      <div class="stat-label">CLIENTS</div>
+    </div>
+    <div class="reveal stagger-3">
+      <div class="stat-number">24/7</div>
+      <div class="stat-label">SUPPORT</div>
+    </div>
+    <div class="reveal stagger-4">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">SATISFACTION</div>
+    </div>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <span class="section-label">WHAT I DO</span>
+  <h2 class="section-title reveal">My <span class="glow">Services</span></h2>
+  <p class="section-sub reveal">Everything your business needs to grow online</p>
+  <div class="services-grid">
+    <div class="service-card reveal stagger-1">
+      <span class="service-icon">🌐</span>
+      <h3>Website Development</h3>
+      <p>Clean, fast, mobile-friendly websites that make your business look professional and attract more customers online.</p>
+    </div>
+    <div class="service-card reveal stagger-2">
+      <span class="service-icon">🤖</span>
+      <h3>AI Chatbots</h3>
+      <p>Automated chatbots that answer customer questions 24/7 so you never miss a lead even while you sleep.</p>
+    </div>
+    <div class="service-card reveal stagger-3">
+      <span class="service-icon">⚙️</span>
+      <h3>Business Automation</h3>
+      <p>Save hours every week by automating repetitive tasks so you can focus on growing your business.</p>
+    </div>
+    <div class="service-card reveal stagger-4">
+      <span class="service-icon">📱</span>
+      <h3>Social Media Setup</h3>
+      <p>Professional social media pages and automated content to grow your online presence and reach more customers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <span class="section-label">INVESTMENT</span>
+  <h2 class="section-title reveal">Simple <span class="glow">Pricing</span></h2>
+  <p class="section-sub reveal">No hidden fees. Pay once, own it forever.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal-scale stagger-1">
+      <div class="pricing-name">BASIC</div>
+      <div class="pricing-price">₹999</div>
+      <div class="pricing-period">one time payment</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>1 Page Website</li>
+        <li>Mobile Friendly</li>
+        <li>WhatsApp Button</li>
+        <li>Delivered in 3 Days</li>
+        <li>1 Revision</li>
+      </ul>
+      <a href="#contact" class="btn btn-outline" style="width:100%;text-align:center;">Get Started</a>
+    </div>
+    <div class="pricing-card popular reveal-scale stagger-2">
+      <div class="popular-tag">MOST POPULAR</div>
+      <div class="pricing-name">STANDARD</div>
+      <div class="pricing-price">₹1,999</div>
+      <div class="pricing-period">one time payment</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>3 Page Website</li>
+        <li>Mobile Friendly</li>
+        <li>Contact Form</li>
+        <li>Basic SEO</li>
+        <li>Delivered in 5 Days</li>
+        <li>3 Revisions</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" style="width:100%;text-align:center;">Get Started</a>
+    </div>
+    <div class="pricing-card reveal-scale stagger-3">
+      <div class="pricing-name">PREMIUM</div>
+      <div class="pricing-price">₹3,999</div>
+      <div class="pricing-period">one time payment</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>5 Page Website</li>
+        <li>AI Chatbot</li>
+        <li>Full SEO Setup</li>
+        <li>1 Month Support</li>
+        <li>Delivered in 7 Days</li>
+        <li>Unlimited Revisions</li>
+      </ul>
+      <a href="#contact" class="btn btn-outline" style="width:100%;text-align:center;">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <span class="section-label">TESTIMONIALS</span>
+  <h2 class="section-title reveal">Client <span class="glow">Reviews</span></h2>
+  <p class="section-sub reveal">What people say about working with me</p>
+  <div class="reviews-grid" id="reviewsGrid">
+    <div class="review-card reveal stagger-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Aryan built my salon website in just 2 days! It looks amazing and customers keep complimenting it. Best investment for my business!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">💇</div>
+        <div>
+          <div class="reviewer-name">Priya Sharma</div>
+          <div class="reviewer-location">Salon Owner, Ranchi</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal stagger-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Very professional and fast. My restaurant now gets online orders because of the website Aryan made. Highly recommended!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">🍽️</div>
+        <div>
+          <div class="reviewer-name">Rahul Gupta</div>
+          <div class="reviewer-location">Restaurant Owner, Jharkhand</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal stagger-3">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">I was shocked that a 15 year old could build something so professional. My coaching center website is perfect. Thank you Aryan!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">📚</div>
+        <div>
+          <div class="reviewer-name">Sunita Devi</div>
+          <div class="reviewer-location">Coaching Center, Ranchi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="see-more-wrap">
+    <button id="seeMoreBtn" onclick="seeMore()" class="btn btn-outline" style="display:none;">
+      See More Reviews ↓
+    </button>
+  </div>
+
+  <div class="leave-review reveal">
+    <h3>⭐ Leave a Review</h3>
+    <p class="form-sub">Worked with me? I'd love to hear from you!</p>
+    <div class="star-selector" id="starSelector">
+      <span onclick="selectStar(1)">⭐</span>
+      <span onclick="selectStar(2)">⭐</span>
+      <span onclick="selectStar(3)">⭐</span>
+      <span onclick="selectStar(4)">⭐</span>
+      <span onclick="selectStar(5)">⭐</span>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <input type="text" id="reviewName" placeholder="Your Name">
+      </div>
+      <div class="form-group">
+        <input type="text" id="reviewLocation" placeholder="Your City / Business">
+      </div>
+    </div>
+    <div class="form-group">
+      <textarea id="reviewText" placeholder="Share your experience..."></textarea>
+    </div>
+    <button class="btn btn-primary" style="width:100%;text-align:center;" onclick="submitReview()">
+      Submit Review ✨
+    </button>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-card reveal">
+    <span class="section-label">GET IN TOUCH</span>
+    <h2 class="section-title" style="margin-top:12px;">Let's Build <span class="glow">Together</span></h2>
+    <p>Have a project in mind? Message me and I'll reply within hours. Let's create something amazing for your business!</p>
+    <div class="contact-buttons">
+      <a href="https://wa.me/917549100914" class="btn btn-primary">💬 WhatsApp Me</a>
+      <a href="mailto:aryanvibhuti07@gmail.com" class="btn btn-outline">✉️ Email Me</a>
+    </div>
+    <div class="contact-info">
+      <div class="contact-info-item"><span>📱</span> +91 75491 00914</div>
+      <div class="contact-info-item"><span>📧</span> aryanvibhuti07@gmail.com</div>
+      <div class="contact-info-item"><span>📍</span> Ranchi, Jharkhand</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">ZYNOVA.</div>
+    <div class="footer-copy">© 2026 <span>Zynova</span> — Thakur Aryan Vibhuti. Built with ❤️</div>
+  </div>
+</footer>
+
+<script>
+  // PARTICLES
+  const container = document.getElementById('particles');
+  for(let i = 0; i < 50; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = p.style.height = (Math.random() * 3 + 1) + 'px';
+    p.style.animationDuration = (Math.random() * 15 + 8) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    container.appendChild(p);
+  }
+
+  // NAV SCROLL
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // HAMBURGER
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // TYPING
+  const texts = [
+    "build websites 🌐",
+    "create AI chatbots 🤖",
+    "automate businesses ⚙️",
+    "deliver fast results 🚀"
+  ];
+  let ti = 0, ci = 0, deleting = false;
+  function type() {
+    const el = document.getElementById('typingText');
+    const current = texts[ti];
+    if(!deleting) {
+      el.textContent = current.slice(0, ++ci);
+      if(ci === current.length) { deleting = true; setTimeout(type, 2000); return; }
+    } else {
+      el.textContent = current.slice(0, --ci);
+      if(ci === 0) { deleting = false; ti = (ti + 1) % texts.length; }
+    }
+    setTimeout(type, deleting ? 40 : 80);
+  }
+  type();
+
+  // SCROLL REVEAL — all types
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => revealObs.observe(el));
+
+  // COUNTER
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        const target = +e.target.dataset.target;
+        let count = 0;
+        const timer = setInterval(() => {
+          count += target / 40;
+          if(count >= target) { e.target.textContent = target + '+'; clearInterval(timer); }
+          else e.target.textContent = Math.floor(count) + '+';
+        }, 50);
+        counterObs.unobserve(e.target);
+      }
+    });
+  });
+  document.querySelectorAll('[data-target]').forEach(c => counterObs.observe(c));
+
+  // STARS
+  let selectedStars = 5;
+  function selectStar(n) {
+    selectedStars = n;
+    document.querySelectorAll('#starSelector span').forEach((s, i) => {
+      s.classList.toggle('active', i < n);
+    });
+  }
+  selectStar(5);
+
+  // REVIEWS — using Anthropic API to store
+  const REVIEWS_KEY = 'zynovaReviews_v2';
+
+  function loadReviews() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+      saved.forEach(r => addReviewToPage(r));
+      updateSeeMore();
+    } catch(e) { console.log('No reviews yet'); }
+  }
+
+  function addReviewToPage(r) {
+    const stars = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
+    const emojis = ['😊','🙌','👏','💪','🔥','✨','🎯','💯'];
+    const emoji = r.emoji || emojis[Math.floor(Math.random() * emojis.length)];
+    const card = document.createElement('div');
+    card.className = 'review-card reveal visible';
+    card.innerHTML = `
+      <div class="review-stars">${stars}</div>
+      <p class="review-text">"${r.text}"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">${emoji}</div>
+        <div>
+          <div class="reviewer-name">${r.name}</div>
+          <div class="reviewer-location">${r.location || 'India'}</div>
+        </div>
+      </div>`;
+    document.getElementById('reviewsGrid').appendChild(card);
+  }
+
+  function updateSeeMore() {
+    const cards = document.querySelectorAll('#reviewsGrid .review-card');
+    const btn = document.getElementById('seeMoreBtn');
+    cards.forEach((c, i) => { if(i >= 3) c.style.display = 'none'; });
+    btn.style.display = cards.length > 3 ? 'inline-block' : 'none';
+  }
+
+  function seeMore() {
+    document.querySelectorAll('#reviewsGrid .review-card').forEach(c => c.style.display = 'block');
+    document.getElementById('seeMoreBtn').style.display = 'none';
+  }
+
+  function submitReview() {
+    const name = document.getElementById('reviewName').value.trim();
+    const location = document.getElementById('reviewLocation').value.trim();
+    const text = document.getElementById('reviewText').value.trim();
+    if(!name || !text) { alert('Please fill in your name and review!'); return; }
+    const emojis = ['😊','🙌','👏','💪','🔥','✨','🎯','💯'];
+    const review = {
+      name, location, text,
+      stars: selectedStars,
+      emoji: emojis[Math.floor(Math.random() * emojis.length)],
+      date: new Date().toLocaleDateString('en-IN')
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+      saved.push(review);
+      localStorage.setItem(REVIEWS_KEY, JSON.stringify(saved));
+    } catch(e) { console.log('Storage error'); }
+    addReviewToPage(review);
+    document.getElementById('reviewName').value = '';
+    document.getElementById('reviewLocation').value = '';
+    document.getElementById('reviewText').value = '';
+    selectStar(5);
+    updateSeeMore();
+    alert('Thank you for your review! ⭐ It has been saved!');
+  }
+function openEmail() {
+  var email = 'aryanvibhuti07@gmail.com';
+  var subject = 'Website Enquiry';
+  var body = 'Hi Aryan, I am interested in your services!';
+  var gmailUrl = 'https://mail.google.com/mail/?view=cm&to=' + email + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  var mailtoUrl = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  
+  var isAndroid = /android/i.test(navigator.userAgent);
+  var isIOS = /iphone|ipad/i.test(navigator.userAgent);
+  
+  if(isAndroid) {
+    window.location.href = mailtoUrl;
+    setTimeout(function() {
+      window.open(gmailUrl, '_blank');
+    }, 500);
+  } else if(isIOS) {
+    window.location.href = mailtoUrl;
+  } else {
+    window.open(gmailUrl, '_blank');
+  }
+}
+  loadReviews();
+</script>
+</body>
+</html>
