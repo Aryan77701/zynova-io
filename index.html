@@ -971,10 +971,15 @@
   <span class="section-label">INVESTMENT</span>
   <h2 class="section-title reveal">Simple <span class="glow">Pricing</span></h2>
   <p class="section-sub reveal">No hidden fees. Pay once, own it forever.</p>
+  
   <div class="pricing-grid">
+    <!-- BASIC PLAN -->
     <div class="pricing-card reveal-scale stagger-1">
       <div class="pricing-name">BASIC</div>
-      <div class="pricing-price">₹999</div>
+      <div class="price-container">
+        <span class="old-price">₹1,999</span>
+        <div class="pricing-price" id="discountPrice1">₹<span id="priceVal1">1999</span></div>
+      </div>
       <div class="pricing-period">one time payment</div>
       <div class="pricing-divider"></div>
       <ul class="pricing-features">
@@ -986,38 +991,28 @@
       </ul>
       <a href="#contact" class="btn btn-outline" style="width:100%;text-align:center;">Get Started</a>
     </div>
+
+    <!-- STANDARD PLAN -->
     <div class="pricing-card popular reveal-scale stagger-2">
       <div class="popular-tag">MOST POPULAR</div>
       <div class="pricing-name">STANDARD</div>
-      <div class="pricing-price">₹1,999</div>
+      <div class="price-container">
+        <span class="old-price">₹3,999</span>
+        <div class="pricing-price" id="discountPrice2">₹<span id="priceVal2">3999</span></div>
+      </div>
       <div class="pricing-period">one time payment</div>
       <div class="pricing-divider"></div>
       <ul class="pricing-features">
-        <li>3 Page Website</li>
-        <li>Mobile Friendly</li>
-        <li>Contact Form</li>
-        <li>Basic SEO</li>
+        <li>Up to 5 Pages</li>
+        <li>Mobile Friendly & SEO</li>
+        <li>Custom Design</li>
         <li>Delivered in 5 Days</li>
         <li>3 Revisions</li>
       </ul>
       <a href="#contact" class="btn btn-primary" style="width:100%;text-align:center;">Get Started</a>
     </div>
-    <div class="pricing-card reveal-scale stagger-3">
-      <div class="pricing-name">PREMIUM</div>
-      <div class="pricing-price">₹3,999</div>
-      <div class="pricing-period">one time payment</div>
-      <div class="pricing-divider"></div>
-      <ul class="pricing-features">
-        <li>5 Page Website</li>
-        <li>AI Chatbot</li>
-        <li>Full SEO Setup</li>
-        <li>1 Month Support</li>
-        <li>Delivered in 7 Days</li>
-        <li>Unlimited Revisions</li>
-      </ul>
-      <a href="#contact" class="btn btn-outline" style="width:100%;text-align:center;">Get Started</a>
-    </div>
   </div>
+</section>
 </section>
 
 <section class="reviews" id="reviews">
@@ -1291,9 +1286,37 @@ function openEmail() {
   }
 }
   loadReviews();
+  <script>
+  function animateCounter(id, start, end, duration) {
+    let obj = document.getElementById(id);
+    if (!obj) return;
+    let startTimestamp = null;
+    const step = (timestamp) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      obj.innerHTML = Math.floor(start - progress * (start - end));
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    };
+    window.requestAnimationFrame(step);
+  }
+
+  const priceObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter("priceVal1", 1999, 999, 1000);
+        animateCounter("priceVal2", 4999, 2499, 1200);
+        priceObserver.disconnect();
+    }
+    });
+  });
+ const pricingElement = document.getElementById("pricing");
+  if (pricingElement) priceObserver.observe(pricingElement);
 </script>
- <!-- Botpress Scripts -->
-  <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
-  <script src="https://files.bpcontent.cloud/2026/07/29/12/20260729122732-JUIVRXFZ.js" defer></script>
+
+<!-- Botpress Scripts -->
+<script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/07/29/12/20260729122732-JUIVRXFZ.js" defer></script>
 </body>
 </html>
