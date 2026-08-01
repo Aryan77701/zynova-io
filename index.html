@@ -286,6 +286,47 @@
       color: #fff;
       border: 1px solid #ffffff25;
     }
+    .water-btn-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 36px;
+  border-radius: 50px;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(0, 212, 255, 0.6);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  isolation: isolate;
+}
+
+.water-btn-wrapper:active {
+  transform: scale(0.96);
+}
+
+.water-btn-wrapper canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.water-btn-label {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  pointer-events: none;
+}
     .btn-outline:hover {
       border-color: var(--cyan);
       color: var(--cyan);
@@ -918,7 +959,10 @@
       <div class="typing-wrap">I <span id="typingText"></span></div>
       <p class="hero-sub">15 YEARS OLD • RANCHI, INDIA • ZYNOVA FOUNDER</p>
       <div class="hero-buttons">
-        <a href="#contact" class="btn btn-primary">🚀 Hire Me Now</a>
+      <div class="water-btn-wrapper" id="waterBtn">
+  <canvas id="waterCanvas"></canvas>
+  <a href="#contact" class="water-btn-label">🚀 Hire Me Now</a>
+</div>
         <a href="#services" class="btn btn-outline">See My Work →</a>
       </div>
     </div>
@@ -1492,6 +1536,129 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
       composer.setSize(window.innerWidth, window.innerHeight);
   });
+</script>
+  <script>
+(function() {
+  const btn = document.getElementById("waterBtn");
+  const canvas = document.getElementById("waterCanvas");
+  if (!btn || !canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  const COLUMNS = 64;
+  const GRAVITY = 6000;
+  const VISCOSITY = 2.6;
+  const CURSOR_REACH = 46;
+  const SWEEP_FORCE = 3;
+  const CLICK_FORCE = 260;
+  
+  let W = 0, H = 0, colW = 1, rest = 0;
+  const h = new Float32Array(COLUMNS);
+  const u = new Float32Array(COLUMNS + 1);
+  const flux = new Float32Array(COLUMNS + 1);
+  
+  let pointer = { x: -9999, y: -9999, vx: 0, vy: 0 };
+  let hovering = false;
+
+  function resize() {
+    W = canvas.width = btn.clientWidth;
+    H = canvas.height = btn.clientHeight;
+    colW = W / COLUMNS;
+    rest = H * 0.55;
+    h.fill(rest);
+    u.fill(0);
+  }
+
+  function step(dt) {
+    if (hovering) {
+      const first = Math.max(1, Math.floor((pointer.x - CURSOR_REACH) / colW));
+      const last = Math.min(COLUMNS - 1, Math.ceil((pointer.x + CURSOR_REACH) / colW));
+      for (let i = first; i <= last; i++) {
+        const dx = i * colW - pointer.x;
+        const fall = 1 - Math.abs(dx) / CURSOR_REACH;
+        if (fall > 0) u[i] += pointer.vx * SWEEP_FORCE * fall * dt;
+      }
+    }
+
+    const sub = dt / 6;
+    for (let s = 0; s < 6; s++) {
+      for (let i = 1; i < COLUMNS; i++) {
+        u[i] += ((-GRAVITY * (h[i] - h[i - 1])) / colW) * sub;
+        u[i] -= u[i] * Math.min(1, VISCOSITY * sub);
+      }
+      for (let i = 1; i < COLUMNS; i++) {
+        flux[i] = (u[i] > 0 ? h[i - 1] : h[i]) * u[i];
+      }
+      for (let i = 0; i < COLUMNS; i++) {
+        h[i] -= ((flux[i + 1] - flux[i]) / colW) * sub;
+        if (h[i] < 0) h[i] = 0;
+      }
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    
+    ctx.beginPath();
+    ctx.moveTo(0, H - h[0]);
+    for (let i = 0; i < COLUMNS; i++) ctx.lineTo((i + 0.5) * colW, H - h[i]);
+    ctx.lineTo(W, H - h[COLUMNS - 1]);
+    ctx.lineTo(W, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+
+    const grad = ctx.createLinearGradient(0, H - rest, 0, H);
+    grad.addColorStop(0, "rgba(0, 238, 255, 0.7)");
+    grad.addColorStop(1, "rgba(0, 150, 200, 0.9)");
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(0, H - h[0]);
+    for (let i = 0; i < COLUMNS; i++) ctx.lineTo((i + 0.5) * colW, H - h[i]);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.8)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  let last = 0;
+  function loop(now) {
+    const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
+    last = now;
+    pointer.vx *= 0.8;
+    step(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  btn.addEventListener("mouseenter", (e) => {
+    hovering = true;
+    const rect = btn.getBoundingClientRect();
+    pointer.x = e.clientX - rect.left;
+  });
+
+  btn.addEventListener("mousemove", (e) => {
+    const rect = btn.getBoundingClientRect();
+    const nx = e.clientX - rect.left;
+    pointer.vx = nx - pointer.x;
+    pointer.x = nx;
+  });
+
+  btn.addEventListener("mouseleave", () => { hovering = false; });
+
+  btn.addEventListener("mousedown", (e) => {
+    const rect = btn.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const first = Math.max(1, Math.floor((px - CURSOR_REACH) / colW));
+    const last = Math.min(COLUMNS - 1, Math.ceil((px + CURSOR_REACH) / colW));
+    for (let i = first; i <= last; i++) {
+      u[i] += CLICK_FORCE * (1 - Math.abs(i * colW - px) / CURSOR_REACH);
+    }
+  });
+
+  window.addEventListener("resize", resize);
+  resize();
+  requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
